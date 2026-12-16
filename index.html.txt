@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>313 Cafe | Digital Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --surface: #ffffff;
+      --espresso: #231712;
+      --espresso-soft: #4a352c;
+      --gold: #b8863b;
+      --gold-light: #f3e8d6;
+      --text: #231712;
+      --muted: #76655c;
+      --border: #e6ddd2;
+      --success: #1f7a55;
+      --danger: #b83227;
+      --shadow: 0 10px 30px rgba(35, 23, 18, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1b110d 0%, #362219 100%);
+      color: #fff;
+      padding: 28px 0 36px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-ghost:hover, .btn-ghost.active {
+      background: var(--gold);
+      color: #1b110d;
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1b110d;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-dark {
+      background: var(--espresso);
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-danger {
+      background: #fdeceb;
+      color: var(--danger);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .brand-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(184, 134, 59, 0.2);
+      color: #f3cf94;
+      border: 1px solid rgba(184, 134, 59, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      color: #e2d5c8;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .demo-qr-box {
+      background: #fff;
+      color: var(--espresso);
+      padding: 10px 14px;
+      border-radius: 16px;
+      text-align: center;
+      min-width: 132px;
+    }
+
+    .qr-placeholder {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 6px;
+      border: 2px dashed var(--gold);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--espresso-soft);
+      background: var(--gold-light);
+    }
+
+    /* Owner Editor Banner */
+    .editor-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .editor-panel.open { display: block; }
+
+    .editor-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--espresso-soft);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fcfaf7;
+    }
+
+    /* Categories */
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 18px 0 10px;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      color: var(--espresso-soft);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    .cat-btn.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+
+    /* Menu Grid */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: var(--gold-light);
+    }
+
+    .card-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .item-price {
+      background: var(--gold-light);
+      color: var(--espresso);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .edit-controls {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    body.editing .edit-controls {
+      display: flex;
+    }
+
+    /* Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 720px);
+      background: var(--espresso);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: var(--surface);
+      width: min(100%, 460px);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 { margin-bottom: 12px; font-size: 1.15rem; }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #faf7f2;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .chip.selected {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div class="btn-group">
+          <button class="btn-ghost active" id="langArBtn" onclick="setLang('ar')">العربية</button>
+          <button class="btn-ghost" id="langEnBtn" onclick="setLang('en')">English</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn-gold" id="toggleEditBtn" onclick="toggleEditMode()">إدارة وإضافة الأصناف</button>
+          <button class="btn-ghost" id="exportHtmlBtn" onclick="downloadUpdatedHtml()">تحميل النسخة المحدثة</button>
+        </div>
+      </div>
+
+      <div class="brand-hero">
+        <div>
+          <span class="brand-badge" id="badgeText">المحرق • البحرين • معاينة تجريبية</span>
+          <h1>313 CAFE</h1>
+          <p class="brand-sub" id="heroSub">قهوة مختصة، مشروبات باردة وساخنة، وحلويات يومية</p>
+        </div>
+        <div class="demo-qr-box">
+          <div class="qr-placeholder" id="qrLabel">QR PREVIEW</div>
+          <small id="qrNote">معاينة تصميم</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Owner Self-Management Panel -->
+    <section class="editor-panel" id="editorPanel">
+      <div class="editor-header">
+        <div>
+          <h2 id="editorTitle">إضافة صنف جديد أو تعديل المنيو</h2>
+          <p class="item-desc" id="editorHint">أي إضافة أو تعديل يحفظ تلقائياً على جهازك، ويمكنك الضغط على "تحميل النسخة المحدثة" لحفظ ملف HTML النهائي.</p>
+        </div>
+        <button class="btn-danger" id="resetMenuBtn" onclick="resetDefaultMenu()">استعادة الافتراضي</button>
+      </div>
+
+      <form id="itemForm" onsubmit="handleSaveItem(event)">
+        <input type="hidden" id="editItemId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="nameAr">الاسم بالعربي *</label>
+            <input type="text" id="nameAr" required placeholder="مثال: سبانش لاتيه" />
+          </div>
+          <div class="field">
+            <label for="nameEn">Name in English *</label>
+            <input type="text" id="nameEn" required placeholder="e.g. Spanish Latte" />
+          </div>
+          <div class="field">
+            <label for="priceBhd">السعر (د.ب) / Price (BHD) *</label>
+            <input type="number" step="0.05" min="0" id="priceBhd" required placeholder="1.800" />
+          </div>
+          <div class="field">
+            <label for="categoryKey">القسم / Category</label>
+            <select id="categoryKey">
+              <option value="coffee">القهوة والمشروبات / Coffee & Drinks</option>
+              <option value="matcha_cold">بارد وماتشا / Iced & Matcha</option>
+              <option value="desserts">الحلويات / Desserts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="descAr">الوصف بالعربي</label>
+            <input type="text" id="descAr" placeholder="إسبريسو غني مع حليب مبخر وحليب مكثف" />
+          </div>
+          <div class="field">
+            <label for="descEn">Description in English</label>
+            <input type="text" id="descEn" placeholder="Rich espresso with steamed and sweetened milk" />
+          </div>
+          <div class="field">
+            <label for="imgUrl">رابط الصورة أو رفع صورة / Image</label>
+            <input type="text" id="imgUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label for="imgFile">أو اختر صورة من الجهاز / Upload Image</label>
+            <input type="file" id="imgFile" accept="image/*" onchange="handleFileUpload(event)" />
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="btn-dark" id="saveItemBtn">حفظ الصنف</button>
+          <button type="button" class="btn-ghost" style="color: var(--espresso); border-color: var(--border);" onclick="clearForm()">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Category Filter -->
+    <nav class="cats" id="categoryTabs"></nav>
+
+    <!-- Menu Items -->
+    <div id="menuSections"></div>
+  </main>
+
+  <!-- Cart Bar -->
+  <div class="cart-bar">
+    <div>
+      <strong id="cartSummaryText">السلة: 0 أصناف</strong>
+      <div style="font-size: 0.85rem; color: #e8d8be;" id="cartTotalText">المجموع: 0.000 د.ب</div>
+    </div>
+    <button class="btn-gold" id="clearCartBtn" onclick="clearCart()">تفريغ السلة</button>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal-backdrop" id="customModal" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modalItemTitle">تخصيص الطلب</h3>
+      <div class="field">
+        <label id="sizeLabel">الحجم / Size</label>
+        <div class="option-row" id="sizeOptions">
+          <button type="button" class="chip selected" data-val="Regular">Regular</button>
+          <button type="button" class="chip" data-val="Large (+0.300 BHD)">Large (+0.300)</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="noteLabel">ملاحظات / Notes</label>
+        <input type="text" id="itemNote" placeholder="بدون سكر / Less ice..." />
+      </div>
+      <div class="btn-group" style="justify-content: flex-end; margin-top: 14px;">
+        <button type="button" class="btn-ghost" style="color: var(--espresso); border-color: var(--border);" onclick="hideModal()">إغلاق</button>
+        <button type="button" class="btn-dark" id="confirmAddBtn" onclick="confirmAddToCart()">إضافة للسلة</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="menu-data-script">
+    const DEFAULT_ITEMS = [
+      {
+        id: 'item-1',
+        category: 'coffee',
+        nameAr: 'كورتادو 313',
+        nameEn: '313 Cortado',
+        price: 1.500,
+        descAr: 'جرعة إسبريسو مزدوجة متوازنة مع حليب حريري دافئ',
+        descEn: 'Balanced double espresso cut with velvety warm milk',
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'item-2',
+        category: 'coffee',
+        nameAr: 'لاتيه كراميل مملح',
+        nameEn: 'Salted Caramel Latte',
+        price: 1.900,
+        descAr: 'إسبريسو مع حليب طازج ولمسة كراميل مملح',
+        descEn: 'Fresh milk espresso finished with salted caramel',
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'item-3',
+        category: 'matcha_cold',
+        nameAr: 'آيس ماتشا لاتيه',
+        nameEn: 'Iced Matcha Latte',
+        price: 2.100,
+        descAr: 'ماتشا يابانية فاخرة مخفوقة مع ثلج وحليب بارد',
+        descEn: 'Ceremonial-style matcha whisked over ice and cold milk',
+        img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'item-4',
+        category: 'desserts',
+        nameAr: 'كيكة زعفران',
+        nameEn: 'Saffron Milk Cake',
+        price: 2.400,
+        descAr: 'إسفنجية طرية مشبعة بصوص الحليب والزعفران',
+        descEn: 'Soft sponge soaked in fragrant saffron cream milk',
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'cafe_313_menu_items_v1';
+    let lang = 'ar';
+    let activeCat = 'all';
+    let items = loadItems();
+    let cart = [];
+    let pendingItem = null;
+    let selectedSize = 'Regular';
+
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function setLang(newLang) {
+      lang = newLang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langArBtn').classList.toggle('active', lang === 'ar');
+      document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+      applyTranslations();
+      renderAll();
+    }
+
+    function applyTranslations() {
+      const ar = lang === 'ar';
+      document.getElementById('badgeText').textContent = ar ? 'المحرق • البحرين • معاينة تجريبية' : 'Muharraq • Bahrain • Demo Preview';
+      document.getElementById('heroSub').textContent = ar ? 'قهوة مختصة، مشروبات باردة وساخنة، وحلويات يومية' : 'Specialty coffee, hot & cold drinks, and daily desserts';
+      document.getElementById('qrNote').textContent = ar ? 'معاينة تصميم' : 'Design preview';
+      document.getElementById('toggleEditBtn').textContent = ar ? 'إدارة وإضافة الأصناف' : 'Manage & Add Items';
+      document.getElementById('exportHtmlBtn').textContent = ar ? 'تحميل النسخة المحدثة' : 'Download Updated HTML';
+      document.getElementById('editorTitle').textContent = ar ? 'إضافة صنف جديد أو تعديل المنيو' : 'Add New Item or Edit Menu';
+      document.getElementById('editorHint').textContent = ar
+        ? 'أي إضافة أو تعديل يحفظ تلقائياً على جهازك، ويمكنك الضغط على "تحميل النسخة المحدثة" لحفظ ملف HTML النهائي.'
+        : 'Changes save locally in your browser. Click "Download Updated HTML" to export your updated file.';
+      document.getElementById('resetMenuBtn').textContent = ar ? 'استعادة الافتراضي' : 'Reset Default';
+      document.getElementById('saveItemBtn').textContent = ar ? 'حفظ الصنف' : 'Save Item';
+      document.getElementById('clearCartBtn').textContent = ar ? 'تفريغ السلة' : 'Clear Cart';
+      document.getElementById('confirmAddBtn').textContent = ar ? 'إضافة للسلة' : 'Add to Cart';
+      updateCartBar();
+    }
+
+    function toggleEditMode() {
+      const panel = document.getElementById('editorPanel');
+      const isOpen = panel.classList.toggle('open');
+      document.body.classList.toggle('editing', isOpen);
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('imgUrl').value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveItem(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('editItemId').value;
+      const newObj = {
+        id: idVal || ('item-' + Date.now()),
+        category: document.getElementById('categoryKey').value,
+        nameAr: document.getElementById('nameAr').value.trim(),
+        nameEn: document.getElementById('nameEn').value.trim(),
+        price: parseFloat(document.getElementById('priceBhd').value) || 0,
+        descAr: document.getElementById('descAr').value.trim(),
+        descEn: document.getElementById('descEn').value.trim(),
+        img: document.getElementById('imgUrl').value.trim() || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80'
+      };
+
+      if (idVal) {
+        items = items.map(it => it.id === idVal ? newObj : it);
+      } else {
+        items.push(newObj);
+      }
+
+      saveItems();
+      clearForm();
+      renderAll();
+    }
+
+    function startEditItem(id) {
+      const target = items.find(it => it.id === id);
+      if (!target) return;
+      document.getElementById('editorPanel').classList.add('open');
+      document.body.classList.add('editing');
+      document.getElementById('editItemId').value = target.id;
+      document.getElementById('nameAr').value = target.nameAr;
+      document.getElementById('nameEn').value = target.nameEn;
+      document.getElementById('priceBhd').value = target.price.toFixed(3);
+      document.getElementById('categoryKey').value = target.category;
+      document.getElementById('descAr').value = target.descAr;
+      document.getElementById('descEn').value = target.descEn;
+      document.getElementById('imgUrl').value = target.img;
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function deleteItem(id) {
+      items = items.filter(it => it.id !== id);
+      saveItems();
+      renderAll();
+    }
+
+    function resetDefaultMenu() {
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      saveItems();
+      clearForm();
+      renderAll();
+    }
+
+    function clearForm() {
+      document.getElementById('itemForm').reset();
+      document.getElementById('editItemId').value = '';
+    }
+
+    function renderTabs() {
+      const tabs = [
+        { key: 'all', ar: 'الكل', en: 'All' },
+        { key: 'coffee', ar: 'القهوة والمشروبات', en: 'Coffee & Drinks' },
+        { key: 'matcha_cold', ar: 'بارد وماتشا', en: 'Iced & Matcha' },
+        { key: 'desserts', ar: 'الحلويات', en: 'Desserts' }
+      ];
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = tabs.map(t => `
+        <button class="cat-btn ${activeCat === t.key ? 'active' : ''}" onclick="selectCat('${t.key}')">
+          ${lang === 'ar' ? t.ar : t.en}
+        </button>
+      `).join('');
+    }
+
+    function selectCat(cat) {
+      activeCat = cat;
+      renderAll();
+    }
+
+    function renderMenu() {
+      const filtered = activeCat === 'all' ? items : items.filter(i => i.category === activeCat);
+      const container = document.getElementById('menuSections');
+      const currency = lang === 'ar' ? 'د.ب' : 'BHD';
+
+      container.innerHTML = `
+        <div class="menu-grid">
+          ${filtered.map(item => `
+            <article class="card">
+              <img class="card-img" src="${item.img}" alt="${lang === 'ar' ? item.nameAr : item.nameEn}" loading="lazy" />
+              <div class="card-body">
+                <div>
+                  <div class="card-top">
+                    <div class="item-name">${lang === 'ar' ? item.nameAr : item.nameEn}</div>
+                    <div class="item-price">${Number(item.price).toFixed(3)} ${currency}</div>
+                  </div>
+                  <p class="item-desc">${lang === 'ar' ? item.descAr : item.descEn}</p>
+                </div>
+
+                <div class="card-actions">
+                  <button class="btn-dark" onclick="openCustomize('${item.id}')">
+                    ${lang === 'ar' ? '+ إضافة وتخصيص' : '+ Add & Customize'}
+                  </button>
+                </div>
+
+                <div class="edit-controls">
+                  <button class="btn-ghost" style="color: var(--espresso); border-color: var(--border);" onclick="startEditItem('${item.id}')">
+                    ${lang === 'ar' ? 'تعديل' : 'Edit'}
+                  </button>
+                  <button class="btn-danger" onclick="deleteItem('${item.id}')">
+                    ${lang === 'ar' ? 'حذف' : 'Delete'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openCustomize(id) {
+      pendingItem = items.find(i => i.id === id);
+      if (!pendingItem) return;
+      selectedSize = 'Regular';
+      document.querySelectorAll('#sizeOptions .chip').forEach((c, idx) => {
+        c.classList.toggle('selected', idx === 0);
+        c.onclick = () => {
+          document.querySelectorAll('#sizeOptions .chip').forEach(x => x.classList.remove('selected'));
+          c.classList.add('selected');
+          selectedSize = c.dataset.val;
+        };
+      });
+      document.getElementById('itemNote').value = '';
+      document.getElementById('modalItemTitle').textContent = lang === 'ar' ? pendingItem.nameAr : pendingItem.nameEn;
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function hideModal() {
+      document.getElementById('customModal').classList.remove('open');
+      pendingItem = null;
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'customModal') hideModal();
+    }
+
+    function confirmAddToCart() {
+      if (!pendingItem) return;
+      const extra = selectedSize.includes('Large') ? 0.300 : 0;
+      const finalPrice = Number(pendingItem.price) + extra;
+      cart.push({
+        name: lang === 'ar' ? pendingItem.nameAr : pendingItem.nameEn,
+        size: selectedSize,
+        note: document.getElementById('itemNote').value.trim(),
+        price: finalPrice
+      });
+      updateCartBar();
+      hideModal();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      const count = cart.length;
+      const total = cart.reduce((sum, entry) => sum + entry.price, 0);
+      const currency = lang === 'ar' ? 'د.ب' : 'BHD';
+      document.getElementById('cartSummaryText').textContent = lang === 'ar'
+        ? `السلة: ${count} ${count === 1 ? 'صنف' : 'أصناف'}`
+        : `Cart: ${count} ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('cartTotalText').textContent = lang === 'ar'
+        ? `المجموع: ${total.toFixed(3)} ${currency}`
+        : `Total: ${total.toFixed(3)} ${currency}`;
+    }
+
+    function downloadUpdatedHtml() {
+      const serialized = JSON.stringify(items, null, 2);
+      const clone = document.documentElement.cloneNode(true);
+      const scriptEl = clone.querySelector('#menu-data-script');
+      if (scriptEl) {
+        scriptEl.textContent = `\n    const DEFAULT_ITEMS = ${serialized};\n  `;
+      }
+      const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderMenu();
+    }
+
+    applyTranslations();
+    renderAll();
+  </script>
+</body>
+</html>
